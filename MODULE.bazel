@@ -1,0 +1,11 @@
+"""The Rattle port of XML Alphabetizer."""
+
+module(name = "xml_alphabetizer")
+
+bazel_dep(name = "rattle")
+
+# Where docker-bootstrap.sh puts Rattle's checkout. See README.md.
+local_path_override(
+    module_name = "rattle",
+    path = "/src/rattle/rattle",
+)

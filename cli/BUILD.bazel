@@ -1,0 +1,10 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "xml_alphabetizer",
+    o3 = True,
+    deps = [
+        "//alphabetizer",
+        "@rattle//library/std",
+    ],
+)

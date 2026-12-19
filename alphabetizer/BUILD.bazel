@@ -1,0 +1,15 @@
+load("@rattle//bazel:rules.bzl", "rattle_library", "rattle_test")
+
+# The parser, the sorter and the writer. Its root is a .rs file, so it is in Rattle's Rust
+# dialect: the build proves it memory safe, with no contracts.
+rattle_library(
+    name = "alphabetizer",
+    visibility = ["//visibility:public"],
+    deps = ["@rattle//library/std"],
+)
+
+rattle_test(
+    name = "alphabetizer_test",
+    size = "small",
+    crate = ":alphabetizer",
+)
